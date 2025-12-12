@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Backend.Services;
 using Backend.Data.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Backend.Controllers
 {
@@ -29,6 +30,7 @@ namespace Backend.Controllers
         }
 
         [HttpGet("user/{id}")]
+        [Authorize]
         public async Task<IActionResult> GetUserInfo(int id)
         {
             var userInfo = await _authService.GetUserInfoAsync(id);

@@ -3,43 +3,43 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Backend.Data.Models
 {
-    public class Employee
+    public class ApplicationUser
     {
         [Key]
         public int Id { get; set; }
 
         [Required]
+        [EmailAddress]
+        [MaxLength(100)]
+        public string Email { get; set; } = string.Empty;
+
+        [Required]
+        public string PasswordHash { get; set; } = string.Empty;
+
+        [Required]
         [MaxLength(50)]
-        public string EmployeeId { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
 
         [Required]
-        [MaxLength(100)]
-        public string Position { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public string LastName { get; set; } = string.Empty;
 
         [Required]
-        [MaxLength(100)]
-        public string Department { get; set; } = string.Empty;
+        public UserRole Role { get; set; } = UserRole.Employee;
 
-        public DateTime HireDate { get; set; } = DateTime.UtcNow;
-        public decimal Salary { get; set; }
-
-        [MaxLength(20)]
-        public string PhoneNumber { get; set; } = string.Empty;
-
-        [MaxLength(200)]
-        public string Address { get; set; } = string.Empty;
-
-        public DateTime DateOfBirth { get; set; }
-
-        [Required]
-        public string NationalId { get; set; } = string.Empty;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? LastLogin { get; set; }
 
         public bool IsActive { get; set; } = true;
 
-        // Foreign key to ApplicationUser
-        public int UserId { get; set; }
+        // Navigation property
+        public virtual Employee? Employee { get; set; }
+    }
 
-        [ForeignKey("UserId")]
-        public virtual ApplicationUser User { get; set; } = null!;
+    public enum UserRole
+    {
+        Admin,
+        Manager,
+        Employee
     }
 }

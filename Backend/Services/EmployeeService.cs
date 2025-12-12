@@ -53,7 +53,7 @@ namespace Backend.Services
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
 
-            // Generate employee ID (EMP + timestamp + random number)
+            // Generate employee ID
             var employeeId = $"EMP{DateTime.UtcNow:yyyyMMddHHmmss}{new Random().Next(1000, 9999)}";
 
             // Create employee
@@ -154,7 +154,9 @@ namespace Backend.Services
             {
                 employee.IsActive = updateDto.IsActive.Value;
                 if (employee.User != null)
+                {
                     employee.User.IsActive = updateDto.IsActive.Value;
+                }
             }
 
             await _context.SaveChangesAsync();
@@ -189,7 +191,9 @@ namespace Backend.Services
 
             employee.IsActive = false;
             if (employee.User != null)
+            {
                 employee.User.IsActive = false;
+            }
 
             await _context.SaveChangesAsync();
             return true;
@@ -201,7 +205,7 @@ namespace Backend.Services
             return await GetAllEmployeesAsync();
         }
 
-        private static EmployeeResponseDto MapToDto(Employee employee)
+        private EmployeeResponseDto MapToDto(Employee employee)
         {
             return new EmployeeResponseDto
             {

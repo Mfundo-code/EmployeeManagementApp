@@ -3,7 +3,7 @@ using Backend.Data.Models;
 
 namespace Backend.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : DbContext // Changed from IdentityDbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -27,7 +27,7 @@ namespace Backend.Data
             // Unique constraints
             modelBuilder.Entity<ApplicationUser>()
                 .HasIndex(u => u.Email)
-                .IsUnique();
+                .IsUnique(); // This is important for login
 
             modelBuilder.Entity<Employee>()
                 .HasIndex(e => e.EmployeeId)
@@ -37,7 +37,7 @@ namespace Backend.Data
                 .HasIndex(e => e.NationalId)
                 .IsUnique();
 
-            // Seed default admin
+            // Seed default admin (using BCrypt hash)
             modelBuilder.Entity<ApplicationUser>().HasData(
                 new ApplicationUser
                 {

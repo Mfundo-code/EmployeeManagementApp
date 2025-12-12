@@ -63,7 +63,7 @@ namespace Backend.Migrations
             migrationBuilder.InsertData(
                 table: "Users",
                 columns: new[] { "Id", "CreatedAt", "Email", "FirstName", "IsActive", "LastLogin", "LastName", "PasswordHash", "Role" },
-                values: new object[] { 1, new DateTime(2025, 12, 12, 9, 22, 28, 901, DateTimeKind.Utc).AddTicks(9794), "admin@company.com", "System", true, null, "Administrator", "$2a$11$0s3Maun9RetiWMbe8TiorOrHRdLUmpv8JAnNh.OveZDq8SeeW1qUW", 0 });
+                values: new object[] { 1, new DateTime(2025, 12, 12, 12, 27, 14, 781, DateTimeKind.Utc).AddTicks(9384), "admin@company.com", "System", true, null, "Administrator", "$2a$11$csfHyebiijXc3qr3Q08.vuSfVgl7K0kyO6QnqZxEXJp.kikPFvoCS", 0 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Employees_EmployeeId",

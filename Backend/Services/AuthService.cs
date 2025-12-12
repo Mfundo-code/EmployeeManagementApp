@@ -33,6 +33,7 @@ namespace Backend.Services
             var user = await _context.Users
                 .FirstOrDefaultAsync(u => u.Email == loginDto.Email && u.IsActive);
 
+            // Use BCrypt to verify the password
             if (user == null || !BCrypt.Net.BCrypt.Verify(loginDto.Password, user.PasswordHash))
             {
                 return null;
@@ -61,7 +62,6 @@ namespace Backend.Services
         public async Task<UserInfoDto?> GetUserInfoAsync(int userId)
         {
             var user = await _context.Users.FindAsync(userId);
-            
             if (user == null) return null;
 
             return new UserInfoDto

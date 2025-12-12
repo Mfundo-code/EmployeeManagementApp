@@ -15,7 +15,7 @@ namespace Backend.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.0");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.0");
 
             modelBuilder.Entity("Backend.Data.Models.ApplicationUser", b =>
                 {
@@ -65,12 +65,12 @@ namespace Backend.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 12, 9, 22, 28, 901, DateTimeKind.Utc).AddTicks(9794),
+                            CreatedAt = new DateTime(2025, 12, 12, 12, 27, 14, 781, DateTimeKind.Utc).AddTicks(9384),
                             Email = "admin@company.com",
                             FirstName = "System",
                             IsActive = true,
                             LastName = "Administrator",
-                            PasswordHash = "$2a$11$0s3Maun9RetiWMbe8TiorOrHRdLUmpv8JAnNh.OveZDq8SeeW1qUW",
+                            PasswordHash = "$2a$11$csfHyebiijXc3qr3Q08.vuSfVgl7K0kyO6QnqZxEXJp.kikPFvoCS",
                             Role = 0
                         });
                 });
